@@ -2,36 +2,10 @@
 const c = document.getElementById("myCanvas")
 const ctx = c.getContext("2d")
 
-// Variáveis para armazenar a largura e altura da tela
+c.width = 800
+c.height = 800
 const width = c.width
 const height = c.height
-
-// Primeira iteração
-const firstX = width/2 + 200 * Math.cos(0 * Math.PI/180)
-const firstY = height/2 + 200 * Math.sin(0 * Math.PI/180)
-ctx.beginPath()
-ctx.moveTo(width/2, height/2)
-ctx.lineTo(firstX, firstY)
-ctx.stroke()
-ctx.closePath()
-
-// Segunda iteração
-const secondX = width/2 + 200 * Math.cos(45 * Math.PI/180)
-const secondY = height/2 + 200 * Math.sin(45 * Math.PI/180)
-ctx.beginPath()
-ctx.moveTo(width/2, height/2)
-ctx.lineTo(secondX, secondY)
-ctx.stroke()
-ctx.closePath()
-
-// Terceira iteração
-const thirdX = width/2 + 200 * Math.cos(90 * Math.PI/180)
-const thirdY = height/2 + 200 * Math.sin(90 * Math.PI/180)
-ctx.beginPath()
-ctx.moveTo(width/2, height/2)
-ctx.lineTo(thirdX, thirdY)
-ctx.stroke()
-ctx.closePath()
 
 // Agora vamos criar um círculo usando somente linhas
 const centerX = width/2
@@ -45,3 +19,30 @@ for (let angle = 0; angle <= 360; angle=angle+45) {
 }
 ctx.stroke()
 
+const step = 100
+function desenharPlanoCartesiano() {
+    // 1. Desenhando a malha de fundo (grid)
+    ctx.beginPath();
+    ctx.strokeStyle = "#e0e0e0"; // Cinza bem claro para não poluir
+    ctx.lineWidth = 1;
+
+    // Linhas verticais (cruzando o eixo X)
+    for (let x = 0; x <= width; x += step) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+    }
+
+    // Linhas horizontais (cruzando o eixo Y)
+    for (let y = 0; y <= height; y += step) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+    }
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.fillStyle = "red";
+    // O raio é 5 pixels para ficar delicado, indo de 0 a 2*PI (círculo completo)
+    ctx.arc(width/2, height/2, 5, 0, Math.PI * 2);
+    ctx.fill();
+}
+desenharPlanoCartesiano()
